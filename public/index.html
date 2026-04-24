@@ -1,0 +1,102 @@
+<!doctype html>
+<html>
+  <head>
+    <title>DevConnect</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <!-- AUTH CHECK -->
+    <script>
+      const user = localStorage.getItem("user");
+      if (!user) {
+        window.location.href = "login.html";
+      }
+    </script>
+
+    <!-- NAVBAR -->
+    <div class="navbar">
+      <div class="logo">⚡ DevConnect</div>
+      <input type="text" placeholder="Search projects..." class="search" />
+
+      <div class="top-bar">
+        <div class="top-actions">
+          <button class="icon-btn" onclick="showNotifications()">🔔</button>
+          <div class="profile-menu">
+            <button class="icon-btn" onclick="toggleProfile()">👤</button>
+
+            <div id="profileDropdown" class="dropdown hidden">
+              <p id="userEmail"></p>
+              <button onclick="logout()">Logout</button>
+            </div>
+          </div>
+          <button class="primary-btn" onclick="openModal()">+ Post</button>
+          <button onclick="logout()">Logout</button>
+        </div>
+      </div>
+      
+    </div>
+
+    <div class="container">
+      <!-- SIDEBAR -->
+      <div class="sidebar">
+        <p
+          onclick="
+            loadProjects();
+            setActive(this);
+          "
+        >
+          📁 Explore All
+        </p>
+        <p onclick="showMyProjects()">📂 My Projects</p>
+        <p onclick="showCollaborations()">👥 Collaborations</p>
+        <button type="button" class="btn" onclick="openModal()">
+          + Register Project
+        </button>
+      </div>
+
+      <!-- MAIN -->
+      <div class="main">
+        <h2>Explore Projects</h2>
+        <p class="sub">Discover projects and join teams</p>
+
+        <div id="projects"></div>
+      </div>
+    </div>
+
+    <!-- MODAL -->
+    <div id="modal" class="modal">
+      <div class="modal-box">
+        <div class="modal-header">
+          <h2>Register New Project</h2>
+          <span class="close" onclick="closeModal()">x</span>
+        </div>
+
+        <div class="modal-body">
+          <label>Your Name</label>
+          <input id="creatorName" />
+
+          <label>Project Name</label>
+          <input id="pname" />
+
+          <label>Short Description</label>
+          <textarea
+            id="desc"
+            placeholder="What is your project about?"
+          ></textarea>
+
+          <label>Technologies (comma-separated)</label>
+          <input id="skills" placeholder="React, Node.js, Python" />
+
+          <label>Total Members Needed</label>
+          <input id="members" type="number" placeholder="3" />
+
+          <button class="create-btn" onclick="createProject()">
+            Create Project
+          </button>
+        </div>
+      </div>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
